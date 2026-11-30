@@ -30,5 +30,24 @@ southwest - 9
 detecting off the board rule: 
     i think making this based off the offset table and making sure the board position is
     in line with it based on a basic calculation to check if move is in bounds
-peice encoding and helper operations:
-    hard encoding maybe? 
+PIECE ENCODING
+
+Colors:    WHITE = 0    BLACK = 1
+No piece:  12  (only used for a 64-entry square array, if you keep one)
+Formula:   piece number = color * 6 + type
+
+| Piece  | Type | White # | Black # | FEN (W / B) |
+|--------|------|---------|---------|-------------|
+| pawn   |  0   |    0    |    6    |   P / p     |
+| knight |  1   |    1    |    7    |   N / n     |
+| bishop |  2   |    2    |    8    |   B / b     |
+| rook   |  3   |    3    |    9    |   R / r     |
+| queen  |  4   |    4    |   10    |   Q / q     |
+| king   |  5   |    5    |   11    |   K / k     |
+
+Character list, in piece-number order (index 0 to 11):
+P N B R Q K p n b r q k
+
+bitboard get set and clear:
+
+
